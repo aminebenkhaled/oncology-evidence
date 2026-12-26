@@ -219,7 +219,7 @@ def draw_systems(report):
 
 def draw_topics(report):
     table = report["per_topic"]
-    gap = np.sort(np.array(table["Hybrid"]) - np.array(table["BM25"]))
+    gap = np.sort(np.array(table["Learned"]) - np.array(table["Hybrid"]))
     figure, ax = plt.subplots(figsize=(7, 2.9), layout="constrained")
     ax.bar(range(len(gap)), gap, color=np.where(gap > 0, BLUE, ORANGE), width=0.75)
     ax.axhline(0, color="black", linewidth=0.8)
@@ -227,7 +227,7 @@ def draw_topics(report):
     ax.set_xlabel("one bar per topic")
     ax.set_ylabel("gap in nDCG@10")
     better, worse = int((gap > 0).sum()), int((gap < 0).sum())
-    ax.set_title(f"Hybrid against BM25: better on {better} topics, worse on {worse}")
+    ax.set_title(f"Learned ranker against hybrid: better on {better} topics, worse on {worse}")
     save(figure, "topics")
 
 
