@@ -1,0 +1,186 @@
+# What the demo knows about breast cancer. No code here: a doctor could read and correct this file.
+
+drugs:
+  # Class and known target of each drug. `targets` are gene symbols.
+  alpelisib: {class: PI3K inhibitor, targets: [PIK3CA]}
+  capivasertib: {class: AKT inhibitor, targets: [AKT1, AKT2, AKT3]}
+  elacestrant: {class: oral SERD, targets: [ESR1]}
+  imlunestrant: {class: oral SERD, targets: [ESR1]}
+  fulvestrant: {class: SERD, targets: [ESR1], synonyms: [faslodex]}
+  tamoxifen: {class: SERM, targets: [ESR1]}
+  letrozole: {class: aromatase inhibitor, targets: [CYP19A1]}
+  anastrozole: {class: aromatase inhibitor, targets: [CYP19A1]}
+  exemestane: {class: aromatase inhibitor, targets: [CYP19A1]}
+  palbociclib: {class: CDK4/6 inhibitor, targets: [CDK4, CDK6], synonyms: [ibrance]}
+  ribociclib: {class: CDK4/6 inhibitor, targets: [CDK4, CDK6], synonyms: [kisqali]}
+  abemaciclib: {class: CDK4/6 inhibitor, targets: [CDK4, CDK6], synonyms: [verzenio, verzenios]}
+  everolimus: {class: mTOR inhibitor, targets: [MTOR], synonyms: [afinitor]}
+  olaparib: {class: PARP inhibitor, targets: [PARP1, PARP2], synonyms: [lynparza]}
+  talazoparib: {class: PARP inhibitor, targets: [PARP1, PARP2], synonyms: [talzenna]}
+  trastuzumab: {class: anti-HER2 antibody, targets: [ERBB2], synonyms: [herceptin]}
+  pertuzumab: {class: anti-HER2 antibody, targets: [ERBB2], synonyms: [perjeta]}
+  trastuzumab deruxtecan: {class: HER2 antibody-drug conjugate, targets: [ERBB2, TOP1], synonyms: [t-dxd, enhertu]}
+  tucatinib: {class: HER2 kinase inhibitor, targets: [ERBB2], synonyms: [tukysa]}
+  sacituzumab govitecan: {class: TROP2 antibody-drug conjugate, targets: [TACSTD2, TOP1], synonyms: [trodelvy]}
+  pembrolizumab: {class: immunotherapy, targets: [PDCD1], synonyms: [keytruda]}
+  docetaxel: {class: taxane, targets: [TUBB], synonyms: [taxotere]}
+  paclitaxel: {class: taxane, targets: [TUBB], synonyms: [nab-paclitaxel, taxol]}
+  capecitabine: {class: chemotherapy, targets: [TYMS], synonyms: [xeloda]}
+  carboplatin: {class: chemotherapy, targets: []}
+  doxorubicin: {class: anthracycline, targets: [TOP2A]}
+  cyclophosphamide: {class: chemotherapy, targets: []}
+
+genes:
+  # One plain sentence per gene.
+  AKT1: Relays growth signals inside the cell, just after PIK3CA.
+  AKT2: Close relative of AKT1, with a similar role.
+  AKT3: Close relative of AKT1, with a similar role.
+  CDK4: Pushes the cell to divide.
+  CDK6: Pushes the cell to divide, together with CDK4.
+  CYP19A1: Makes aromatase, the enzyme that produces oestrogen.
+  ERBB2: Makes HER2, a receptor that tells the cell to grow.
+  ESR1: Makes the oestrogen receptor. When mutated, it can stay switched on without oestrogen.
+  MTOR: Controls cell growth, at the end of the PIK3CA pathway.
+  PARP1: Repairs small breaks in DNA.
+  PARP2: Repairs small breaks in DNA, together with PARP1.
+  PDCD1: Makes PD-1, a brake on immune cells.
+  PIK3CA: Starts a growth signal inside the cell. Often mutated in hormone-driven breast cancer.
+  TACSTD2: Makes TROP2, a protein on the surface of many cancer cells.
+  TOP1: Untangles DNA when the cell copies it.
+  TOP2A: Untangles DNA when the cell divides.
+  TUBB: Part of the scaffold that pulls the chromosomes apart during division.
+  TYMS: Makes a building block of DNA.
+
+rules:
+  # Treatment rules for metastatic breast cancer, rewritten from:
+  #   de Azambuja et al., Metastatic breast cancer: ESMO Clinical Practice Guideline, 2026.
+  # `level` and `grade` are the ones printed in the guideline.
+  # This is a study project, not a medical device. The list is not complete.
+  #
+  # conditions: who the treatment is for.   checks: what to know before starting.   vetoes: what forbids it.
+  # `project: true` marks a safety check added by this project: it is not a guideline recommendation.
+
+  - id: ai_cdk46_first_line
+    options: [ribociclib, abemaciclib, palbociclib]
+    with: [letrozole]
+    biomarker: ""
+    conditions: [{subtype: luminal}, {prior_lines_max: 0}]
+    checks: [{flag: de_novo_or_late_relapse}]
+    level: I
+    grade: A
+
+  - id: capivasertib_fulvestrant
+    options: [capivasertib]
+    with: [fulvestrant]
+    biomarker: PIK3CA AKT1 PTEN
+    conditions: [{subtype: luminal}, {any_altered: [PIK3CA, AKT1, PTEN]}, {received_class: aromatase inhibitor}]
+    checks: [{lab: hba1c, below: 8, project: true}]
+    level: I
+    grade: A
+
+  - id: alpelisib_fulvestrant
+    options: [alpelisib]
+    with: [fulvestrant]
+    biomarker: PIK3CA
+    conditions: [{subtype: luminal}, {any_altered: [PIK3CA]}, {received_class: aromatase inhibitor}]
+    checks: [{lab: hba1c, below: 8}]
+    level: I
+    grade: B
+
+  - id: oral_serd_esr1
+    options: [elacestrant, imlunestrant]
+    biomarker: ESR1
+    conditions: [{subtype: luminal}, {any_altered: [ESR1]}, {received_class: endocrine therapy}]
+    level: I
+    grade: A
+
+  - id: parp_luminal_brca
+    options: [olaparib, talazoparib]
+    biomarker: BRCA1 BRCA2
+    conditions: [{subtype: luminal}, {any_germline: [BRCA1, BRCA2]}, {prior_lines_min: 1}]
+    level: I
+    grade: A
+
+  - id: parp_luminal_palb2
+    options: [olaparib, talazoparib]
+    biomarker: PALB2
+    conditions: [{subtype: luminal}, {any_germline: [PALB2]}, {prior_lines_min: 1}]
+    level: II
+    grade: B
+
+  - id: everolimus_exemestane
+    options: [everolimus]
+    with: [exemestane]
+    biomarker: ""
+    conditions:
+      - {subtype: luminal}
+      - {none_altered: [PIK3CA, AKT1, PTEN, ESR1, BRCA1, BRCA2, PALB2]}
+      - {received_class: endocrine therapy}
+    level: I
+    grade: B
+
+  - id: tdxd_her2_low
+    options: [trastuzumab deruxtecan]
+    biomarker: HER2-low
+    conditions: [{her2_low: true}, {received_class: any chemotherapy}]
+    level: I
+    grade: A
+
+  - id: sacituzumab_luminal
+    options: [sacituzumab govitecan]
+    biomarker: ""
+    conditions: [{subtype: luminal}, {received_class: any chemotherapy}]
+    level: I
+    grade: B
+
+  - id: her2_first_line
+    options: [trastuzumab]
+    with: [pertuzumab, docetaxel]
+    biomarker: HER2
+    conditions: [{subtype: her2_positive}, {prior_lines_max: 0}]
+    checks: [{lab: lvef, at_least: 50, project: true}]
+    vetoes: [{contraindication: chemotherapy}]
+    level: I
+    grade: A
+
+  - id: her2_second_line_tdxd
+    options: [trastuzumab deruxtecan]
+    biomarker: HER2
+    conditions: [{subtype: her2_positive}, {received_class: taxane}, {received_drug: trastuzumab}]
+    checks: [{lab: lvef, at_least: 50, project: true}]
+    level: I
+    grade: A
+
+  - id: her2_second_line_tucatinib
+    options: [tucatinib]
+    with: [trastuzumab, capecitabine]
+    biomarker: HER2
+    conditions: [{subtype: her2_positive}, {prior_lines_min: 1}]
+    checks: [{lab: lvef, at_least: 50, project: true}]
+    vetoes: [{contraindication: chemotherapy}]
+    level: I
+    grade: A
+
+  - id: tnbc_pembrolizumab
+    options: [pembrolizumab]
+    with: [paclitaxel]
+    biomarker: PD-L1
+    conditions: [{subtype: triple_negative}, {prior_lines_max: 0}, {lab: pd_l1_cps, at_least: 10}]
+    checks: [{flag: relapse_after_6_months}]
+    vetoes: [{contraindication: chemotherapy}, {contraindication: immunotherapy}]
+    level: I
+    grade: A
+
+  - id: tnbc_parp
+    options: [olaparib, talazoparib]
+    biomarker: BRCA1 BRCA2 PALB2
+    conditions: [{subtype: triple_negative}, {any_germline: [BRCA1, BRCA2, PALB2]}, {prior_lines_min: 1}]
+    level: I
+    grade: A
+
+  - id: tnbc_sacituzumab
+    options: [sacituzumab govitecan]
+    biomarker: ""
+    conditions: [{subtype: triple_negative}, {none_germline: [BRCA1, BRCA2]}, {prior_lines_min: 1}]
+    level: I
+    grade: A

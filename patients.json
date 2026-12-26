@@ -1,0 +1,129 @@
+[
+  {
+    "patient_id": "Demo 01 luminal pik3ca",
+    "diagnosis": {
+      "cancer_type": "breast",
+      "stage": "metastatic"
+    },
+    "age": 56,
+    "biomarkers": {
+      "ER": "Positive",
+      "PgR": "pos",
+      "HER2": "IHC 1+",
+      "PIK3CA": "mutated",
+      "AKT1": "wild type",
+      "PTEN": "wild type",
+      "BRCA1": "wild type",
+      "BRCA2": "wild type",
+      "PALB2": "wild type",
+      "TMB": "3.2"
+    },
+    "treatment_history": [
+      {
+        "line": 1,
+        "regimen": "palbociclib + letrozole",
+        "progression": true
+      }
+    ],
+    "metastatic_sites": [
+      "bone"
+    ]
+  },
+  {
+    "patient_id": "Demo 02 triple negative brca",
+    "diagnosis": {
+      "stage": "metastatic"
+    },
+    "age": 44,
+    "biomarkers": {
+      "ER": "0%",
+      "PgR": "negative",
+      "HER2": "0",
+      "BRCA1": "germline mutation",
+      "BRCA2": "wild type",
+      "PALB2": "wild type",
+      "PD_L1_CPS": 3
+    },
+    "treatment_history": [
+      {
+        "line": 1,
+        "regimen": "carboplatin + paclitaxel",
+        "progression": true
+      }
+    ]
+  },
+  {
+    "patient_id": "Demo 03 her2 heart",
+    "diagnosis": {
+      "stage": "metastatic"
+    },
+    "age": 71,
+    "biomarkers": {
+      "ER": "negative",
+      "PgR": "negative",
+      "HER2": "3+"
+    },
+    "treatment_history": [],
+    "lab_values": {
+      "LVEF": 42
+    },
+    "contraindications": []
+  },
+  {
+    "patient_id": "Demo 04 luminal esr1",
+    "diagnosis": {
+      "stage": "metastatic"
+    },
+    "age": 63,
+    "biomarkers": {
+      "ER": "90%",
+      "PgR": "positive",
+      "HER2": "2+",
+      "HER2_ISH": "negative",
+      "PIK3CA": "wild type",
+      "AKT1": "wild type",
+      "PTEN": "wild type",
+      "ESR1": "mutated",
+      "BRCA1": "wild type",
+      "BRCA2": "wild type",
+      "PALB2": "mutated"
+    },
+    "treatment_history": [
+      {
+        "line": 1,
+        "regimen": "ribociclib + letrozole",
+        "progression": true
+      }
+    ],
+    "lab_values": {
+      "HbA1c": 5.6
+    }
+  },
+  {
+    "patient_id": "Demo 05 almost empty",
+    "biomarkers": {
+      "ER": "positive"
+    }
+  },
+  {
+    "patient_id": "Demo 06 strange",
+    "diagnosis": {
+      "stage": "metastatic"
+    },
+    "age": 58,
+    "biomarkers": {
+      "ER": "negative",
+      "PgR": "positive",
+      "HER2": "0",
+      "PIK3CA": "to be confirmed",
+      "TMB": "high?"
+    },
+    "treatment_history": [
+      {
+        "line": 1,
+        "regimen": "mysterymab",
+        "progression": true
+      }
+    ]
+  }
+]

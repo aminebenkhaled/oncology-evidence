@@ -1,0 +1,15 @@
+numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"
+numpy
+scipy
+pandas
+pyyaml
+requests
+matplotlib
+streamlit>=1.40
+pytest
+ruff
+# The language model. PyTorch stopped shipping builds for Intel Macs after 2.2.2.
+torch==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+transformers>=4.44,<4.50; sys_platform == "darwin" and platform_machine == "x86_64"
+torch>=2.2; sys_platform != "darwin" or platform_machine != "x86_64"
+transformers>=4.44; sys_platform != "darwin" or platform_machine != "x86_64"

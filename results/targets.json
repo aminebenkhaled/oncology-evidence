@@ -1,0 +1,62 @@
+{
+ "interaction_score": {
+  "first": 4,
+  "median": 6.0,
+  "ranks": {
+   "abemaciclib": 9,
+   "alpelisib": 9,
+   "anastrozole": 6,
+   "capecitabine": 40,
+   "capivasertib": 5,
+   "docetaxel": 15,
+   "elacestrant": 1,
+   "everolimus": 18,
+   "exemestane": 4,
+   "fulvestrant": 7,
+   "imlunestrant": 2,
+   "letrozole": 4,
+   "olaparib": 18,
+   "palbociclib": 12,
+   "pembrolizumab": 19,
+   "pertuzumab": 1,
+   "ribociclib": 6,
+   "sacituzumab govitecan": 1,
+   "talazoparib": 32,
+   "tamoxifen": 25,
+   "trastuzumab": 4,
+   "trastuzumab deruxtecan": 1,
+   "tucatinib": 6
+  }
+ },
+ "evidence_score": {
+  "first": 17,
+  "median": 1.0,
+  "ranks": {
+   "abemaciclib": 1,
+   "alpelisib": 1,
+   "anastrozole": 1,
+   "capecitabine": 3,
+   "capivasertib": 2,
+   "docetaxel": 1,
+   "elacestrant": 1,
+   "everolimus": 1,
+   "exemestane": 1,
+   "fulvestrant": 1,
+   "imlunestrant": 1,
+   "letrozole": 1,
+   "olaparib": 4,
+   "palbociclib": 2,
+   "pembrolizumab": 7,
+   "pertuzumab": 1,
+   "ribociclib": 1,
+   "sacituzumab govitecan": 1,
+   "talazoparib": 3,
+   "tamoxifen": 1,
+   "trastuzumab": 1,
+   "trastuzumab deruxtecan": 1,
+   "tucatinib": 1
+  }
+ },
+ "drugs": 23,
+ "genes_per_drug": 23.0
+}
