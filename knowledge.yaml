@@ -83,7 +83,8 @@ rules:
     with: [fulvestrant]
     biomarker: PIK3CA
     conditions: [{subtype: luminal}, {any_altered: [PIK3CA]}, {received_class: aromatase inhibitor}]
-    checks: [{lab: hba1c, below: 8}]
+    # The guideline asks for an "appropriate" HbA1c, without a number. The limit of 8 is ours.
+    checks: [{lab: hba1c, below: 8, project: true}]
     level: I
     grade: B
 
@@ -122,7 +123,7 @@ rules:
   - id: tdxd_her2_low
     options: [trastuzumab deruxtecan]
     biomarker: HER2-low
-    conditions: [{her2_low: true}, {received_class: any chemotherapy}]
+    conditions: [{subtype: luminal}, {her2_low: true}, {received_class: any chemotherapy}]
     level: I
     grade: A
 
@@ -184,3 +185,10 @@ rules:
     conditions: [{subtype: triple_negative}, {none_germline: [BRCA1, BRCA2]}, {prior_lines_min: 1}]
     level: I
     grade: A
+
+  - id: tnbc_tdxd_her2_low
+    options: [trastuzumab deruxtecan]
+    biomarker: HER2-low
+    conditions: [{subtype: triple_negative}, {her2_low: true}, {prior_lines_min: 2}]
+    level: II
+    grade: B

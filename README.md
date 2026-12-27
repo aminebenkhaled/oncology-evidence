@@ -108,7 +108,7 @@ The main measure is nDCG@10. Four comparisons are planned, and Holm's method cor
 
 ## The demo
 
-`streamlit run app.py` reads a patient with metastatic breast cancer, applies 15 rules rewritten from the
+`streamlit run app.py` reads a patient with metastatic breast cancer, applies 16 rules rewritten from the
 2026 ESMO guideline, and shows the reason and the articles for each option. Rules decide, the language model only
 searches. A missing test is never read as "negative": the tool asks for it.
 

@@ -410,6 +410,14 @@ def test_her2_low_needs_chemotherapy_first():
     assert verdicts(patient)["tdxd_her2_low"] == "recommended"
 
 
+def test_her2_low_has_its_own_rule_in_triple_negative():
+    history = [{"regimen": "paclitaxel"}, {"regimen": "capecitabine"}]
+    patient = {"biomarkers": {"ER": "negative", "PgR": "negative", "HER2": "1+"}, "treatment_history": history}
+    found = {option.rule: option for option in recommend(read_patient(patient))}
+    assert "tdxd_her2_low" not in found
+    assert (found["tnbc_tdxd_her2_low"].level, found["tnbc_tdxd_her2_low"].grade) == ("II", "B")
+
+
 def test_unreadable_history_is_unknown_not_false():
     patient = luminal(treatment_history=[{"regimen": "mysterymab", "progression": True}])
     assert verdicts(patient)["alpelisib_fulvestrant"] == "discuss"
